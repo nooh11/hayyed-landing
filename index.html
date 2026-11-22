@@ -765,8 +765,14 @@ section{scroll-margin-top:72px}
         <input id="f-office" name="office" type="text" autocomplete="organization" required>
         <span class="err">اكتب اسم المكتب.</span>
       </div>
-      <fieldset class="fld">
-        <legend>تخصصات المكتب <span class="opt">(اختياري، نعرض في التصور اللي تختاره فقط)</span></legend>
+      <div class="fld">
+        <label for="f-city">المدينة</label>
+        <input id="f-city" name="city" type="text" list="cities" autocomplete="address-level2" placeholder="مثل: الرياض" required>
+        <datalist id="cities"><option value="الرياض"><option value="جدة"><option value="مكة المكرمة"><option value="المدينة المنورة"><option value="الدمام"><option value="الخبر"><option value="الظهران"><option value="الأحساء"><option value="القطيف"><option value="الجبيل"><option value="بريدة"><option value="عنيزة"><option value="تبوك"><option value="أبها"><option value="خميس مشيط"><option value="حائل"><option value="جازان"><option value="نجران"><option value="الطائف"><option value="ينبع"></datalist>
+        <span class="err">اكتب مدينة المكتب.</span>
+      </div>
+      <fieldset class="fld" id="f-areas">
+        <legend>تخصصات المكتب <span class="opt">(اختر واحداً على الأقل، نعرض في التصور اللي تختاره فقط)</span></legend>
         <div class="ar-opts">
           <label><input type="checkbox" name="areas" value="labour"><span>قضايا عمالية</span></label>
           <label><input type="checkbox" name="areas" value="commercial"><span>تجارية وعقود</span></label>
@@ -774,6 +780,7 @@ section{scroll-margin-top:72px}
           <label><input type="checkbox" name="areas" value="property"><span>عقارية</span></label>
           <label><input type="checkbox" name="areas" value="enforce"><span>تنفيذ وتحصيل</span></label>
         </div>
+      <span class="err">اختر تخصصاً واحداً على الأقل.</span>
       </fieldset>
       <div class="fld">
         <span id="logo-lbl" style="font-size:14px;font-weight:700">الشعار <span class="opt">(اختياري)</span></span>
@@ -904,9 +911,11 @@ section{scroll-margin-top:72px}
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var g=function(id){return document.getElementById(id).value.trim()};
-      var name=g('f-name'), office=g('f-office'), phone=normPhone(g('f-phone'));
-      var ok=[check('f-name',!!name),check('f-phone',!!phone),check('f-office',!!office)];
-      if(ok.indexOf(false)>-1){form.querySelector('.bad input').focus();return}
+      var name=g('f-name'), office=g('f-office'), city=g('f-city'), phone=normPhone(g('f-phone'));
+      var nAreas=form.querySelectorAll('input[name=areas]:checked').length;
+      var areasBox=document.getElementById('f-areas'); areasBox.classList.toggle('bad',nAreas===0);
+      var ok=[check('f-name',!!name),check('f-phone',!!phone),check('f-office',!!office),check('f-city',!!city),nAreas>0];
+      if(ok.indexOf(false)>-1){var bad=form.querySelector('.bad input');if(bad)bad.focus();return}
       if(LG.busy){var bt=document.getElementById('send-txt');bt.textContent='نجهّز الشعار…';LG.busy.then(function(){form.requestSubmit?form.requestSubmit():form.dispatchEvent(new Event('submit',{cancelable:true}))});return}
       var col=(form.querySelector('input[name=colors]:checked')||{}).value||'';
       var file=LG.blob||null;
@@ -917,7 +926,7 @@ section{scroll-margin-top:72px}
       var btn=document.getElementById('send-btn'), txt=document.getElementById('send-txt');
       btn.disabled=true; txt.textContent='جاري الإرسال…';
       var fd=new FormData();
-      fd.append('name',name);fd.append('phone',phone);fd.append('office',office);fd.append('colors',col);fd.append('areas',areas);
+      fd.append('name',name);fd.append('phone',phone);fd.append('office',office);fd.append('city',city);fd.append('colors',col);fd.append('areas',areas);
       fd.append('website',document.getElementById('f-hp').value);
       if(file) fd.append('logo',file,'logo.'+(file.type==='image/jpeg'?'jpg':'png'));
       if(LG.pal&&window.hayyedPalette&&window.hayyedPalette.validate(LG.pal)) fd.append('palette',JSON.stringify(window.hayyedPalette.validate(LG.pal)));
@@ -928,7 +937,7 @@ section{scroll-margin-top:72px}
         document.getElementById('wa-again').textContent='تبي تكلمنا الحين؟ واتساب';
         dlg.classList.add('sent'); form.reset(); resetLogo(); LG.blob=null;LG.pal=null;
       }).catch(function(){
-        var full='السلام عليكم، أبغى تصوّر مجاني لموقع مكتبي.\n\nالاسم: '+name+'\nالجوال: '+phone+'\nاسم المكتب: '+office+(col?'\nالألوان: '+col:'')+((logo.files&&logo.files[0])?'\nالشعار: برسله لكم هنا':'');
+        var full='السلام عليكم، أبغى تصوّر مجاني لموقع مكتبي.\n\nالاسم: '+name+'\nالجوال: '+phone+'\nاسم المكتب: '+office+'\nالمدينة: '+city+(col?'\nالألوان: '+col:'')+((logo.files&&logo.files[0])?'\nالشعار: برسله لكم هنا':'');
         document.getElementById('wa-again').href='https://wa.me/966591734948?text='+encodeURIComponent(full);
         document.getElementById('done-title').textContent='ما قدرنا نرسل الطلب';
         document.getElementById('done-msg').textContent='صار خلل في الاتصال. أرسل بياناتك على الواتساب مباشرة'+(file?' وأرفق الشعار فيها.':'.');
@@ -938,6 +947,7 @@ section{scroll-margin-top:72px}
     });
     function resetLogo(){lname.textContent='اختر صورة الشعار';prev.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 5v14H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-4.9 8.9-3 3.8L9 13.1 6 17h12Z"/></svg>';document.getElementById('logo-err').style.display='none'}
     form.querySelectorAll('input[required]').forEach(function(i){i.addEventListener('input',function(){i.closest('.fld').classList.remove('bad')})});
+    document.getElementById('f-areas').addEventListener('change',function(){this.classList.remove('bad')});
   }
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var top=document.getElementById('top'), fab=document.getElementById('fab'), hero=document.querySelector('.hero'), ai=document.getElementById('ai');

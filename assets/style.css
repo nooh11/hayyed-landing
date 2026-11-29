@@ -232,3 +232,8 @@ footer.foot{padding:56px 0 100px;border-top:1px solid #1d1d21;background:#0B0B0D
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .js .stage{animation:rise .9s .2s both ease-out}
+.art h2{font-size:clamp(24px,2.8vw,32px);font-weight:900;line-height:1.35;margin:44px 0 14px;color:#fff;display:block}
+.art h3{font-size:21px;margin:30px 0 10px;color:#fff}
+.art hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.art blockquote{margin:0 0 20px;padding:14px 20px;border-right:3px solid var(--or);background:var(--bg2);border-radius:10px}
+.art .tblwrap{margin:0 0 24px}

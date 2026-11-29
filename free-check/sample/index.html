@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مثال: فحص الظهور | هيِّد</title>
+<style>
+@font-face{font-family:T;src:url(/assets/fonts/thmanyah-sans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:T;src:url(/assets/fonts/thmanyah-sans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}@font-face{font-family:T;src:url(/assets/fonts/thmanyah-sans-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--bg:#0B0B0D;--card:#141416;--line:#29292e;--ink:#F7F4EF;--mute:#a7a29a;--or:#EE6200;--or2:#ff8a3d;--good:#4fc184;--bad:#ff7a45}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:T,"SF Arabic",Tahoma,sans-serif;line-height:1.8}
+.w{max-width:760px;margin:0 auto;padding:0 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.top img{height:30px}.top span{font-size:12.5px;color:var(--mute)}
+.hero{position:relative;border-radius:22px;overflow:hidden;padding:30px 24px;background:radial-gradient(500px 220px at 80% 120%,#EE620055,transparent),#141416;border:1px solid var(--line)}
+.hero small{color:var(--mute)}.hero h1{margin:6px 0 4px;font-size:clamp(24px,5vw,34px);font-weight:900;line-height:1.3}
+.score{display:flex;align-items:baseline;gap:12px;margin-top:18px}.score b{font-size:64px;font-weight:900;line-height:1;color:var(--or2)}
+.score span{color:#d9d4cc;font-size:17px}
+.dots{display:flex;gap:8px;margin-top:12px}.dots i{width:42px;height:8px;border-radius:9px;background:#2a2a30}.dots i.y{background:var(--good)}
+h2{font-size:22px;font-weight:900;margin:38px 0 12px}
+.meta{font-size:12.5px;color:var(--mute)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:3px 11px;white-space:nowrap}
+.yes{background:#4fc18422;color:var(--good)}.no{background:#ff7a4522;color:var(--bad)}
+.chat{background:#0e0e10;border:1px solid #232327;border-radius:14px;padding:12px}
+.u{background:#2b2b31;border-radius:14px 14px 4px 14px;padding:9px 12px;font-size:14.5px;width:fit-content;max-width:90%}
+.a{margin-top:10px;font-size:14.5px;color:#e6e1d9}
+.a ol{margin:6px 0;padding-right:20px}.a li{margin:3px 0}
+.me{background:#4fc18433;border-radius:4px;padding:0 4px;color:#d9ffe9}
+.them{border-bottom:2px solid var(--or)}
+.eng{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+.eng span{border:1px solid #2c2c31;border-radius:99px;padding:2px 9px}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.item .k{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:900;background:#EE620022;color:#ffb27f}
+.item h3{margin:0 0 2px;font-size:16.5px}.item p{margin:0;color:var(--mute);font-size:14.5px}
+.fix .k{background:#4fc18422;color:var(--good)}
+.cta{margin-top:34px;text-align:center;background:var(--or);color:#111;border-radius:20px;padding:26px 20px}
+.cta h2{margin:0 0 6px;color:#111}.cta p{margin:0 0 16px}
+.btn{display:inline-block;background:#111;color:#fff;border-radius:12px;padding:12px 22px;font-weight:700;text-decoration:none}
+.foot{margin-top:22px;font-size:12px;color:#7d786f;text-align:center}
+.sample{position:fixed;top:12px;left:12px;background:#EE6200;color:#111;font-weight:700;font-size:12px;border-radius:99px;padding:4px 12px;z-index:9}
+</style>
+</head>
+<body>
+<div class="sample">مثال توضيحي · أسماء وأرقام للتوضيح فقط</div>
+<div class="w">
+  <div class="top"><img src="/img/logo-on-dark.svg" alt="هيِّد"><a href="/free-check/" style="color:#a7a29a;font-size:12.5px">← عودة لصفحة الفحص المجاني</a></div>
+
+  <div class="hero">
+    <small>فحص الظهور في إجابات الذكاء الاصطناعي · الخبر · 29 نوفمبر 2026</small>
+    <h1>عيادة النخبة لطب الأسنان</h1>
+    <div class="score"><b>1 من 3</b><span>أسئلة انذكرت فيها عيادتك</span></div>
+    <div class="dots"><i class="y"></i><i></i><i></i></div>
+    <p style="margin:14px 0 0;color:#d9d4cc">باختصار: لما يسأل الناس عن «عيادة أسنان قريبة» تظهر. ولما يسألون عن <b>التقويم</b> أو <b>المواعيد المسائية</b>، تظهر عيادات ثانية بدالك.</p>
+  </div>
+
+  <h2>الأسئلة الثلاثة، والإجابات كما هي</h2>
+  <p class="meta">سألنا الأسئلة نفسها اللي يسألها مراجعو العيادات في الخبر، في محادثات جديدة، يوم 29 نوفمبر 2026.</p>
+
+  <div class="q">
+    <div class="qh"><b>السؤال 1</b><span class="tag yes">✓ انذكرت</span></div>
+    <div class="chat">
+      <div class="u">عيادة أسنان قريبة مني في الخبر، تقييمها زين؟</div>
+      <div class="a">هذه عيادات في الخبر بتقييمات عالية:
+        <ol><li><span class="them">مجمع الواحة لطب الأسنان</span>، 4.8 من 210 مراجعات.</li>
+        <li><span class="me">عيادة النخبة لطب الأسنان</span>، 4.7 من 96 مراجعة.</li>
+        <li><span class="them">عيادات البسمة</span>، 4.6.</li></ol></div>
+    </div>
+    <div class="eng"><span>جوجل AI Overviews</span><span>الخبر</span><span>29/11/2026</span></div>
+  </div>
+
+  <div class="q">
+    <div class="qh"><b>السؤال 2</b><span class="tag no">✕ ما انذكرت</span></div>
+    <div class="chat">
+      <div class="u">أبي عيادة في الخبر للتقويم الشفاف، موثوقة؟</div>
+      <div class="a">من العيادات اللي يذكرها المراجعون للتقويم الشفاف في الخبر:
+        <ol><li><span class="them">مجمع الواحة لطب الأسنان</span>: عنده صفحة مفصلة عن التقويم الشفاف.</li>
+        <li><span class="them">عيادة د. سارة للتقويم</span>: متخصصة في التقويم.</li></ol></div>
+    </div>
+    <div class="eng"><span>ChatGPT</span><span>الخبر</span><span>29/11/2026</span></div>
+  </div>
+
+  <div class="q">
+    <div class="qh"><b>السؤال 3</b><span class="tag no">✕ ما انذكرت</span></div>
+    <div class="chat">
+      <div class="u">عيادة أسنان في الخبر تفتح بالليل؟</div>
+      <div class="a">عيادات تفتح مساءً في الخبر:
+        <ol><li><span class="them">عيادات البسمة</span>: حتى 11 مساءً.</li>
+        <li><span class="them">مجمع الواحة لطب الأسنان</span>: حتى 10 مساءً.</li></ol></div>
+    </div>
+    <div class="eng"><span>Gemini</span><span>الخبر</span><span>29/11/2026</span></div>
+  </div>
+
+  <h2>ليش ما ظهرت في سؤالين؟</h2>
+  <div class="list">
+    <div class="item"><div class="k">1</div><div><h3>التقويم مو مذكور في ملفك</h3><p>ملفك في خرائط جوجل ما يذكر خدماتك، فالذكاء الاصطناعي ما يعرف أنك تسوي تقويماً شفافاً.</p></div></div>
+    <div class="item"><div class="k">2</div><div><h3>ساعات العمل ناقصة</h3><p>مواعيدك المسائية مو مكتوبة في ملفك، فما تنذكر لمن يسأل «تفتح بالليل».</p></div></div>
+    <div class="item"><div class="k">3</div><div><h3>تقييماتك أقل من منافسك الأول</h3><p>96 تقييماً مقابل 210 لمجمع الواحة، وأغلبها قديمة.</p></div></div>
+  </div>
+
+  <h2>3 إصلاحات تقدر تسويها اليوم بنفسك (مجاناً)</h2>
+  <div class="list">
+    <div class="item fix"><div class="k">✓</div><div><h3>أضف خدماتك في ملف جوجل</h3><p>من «تعديل الملف» ثم «الخدمات»: التقويم الشفاف، التبييض، زراعة الأسنان.</p></div></div>
+    <div class="item fix"><div class="k">✓</div><div><h3>اكتب ساعات العمل كاملة</h3><p>كل يوم بساعاته، وخصوصاً الفترة المسائية.</p></div></div>
+    <div class="item fix"><div class="k">✓</div><div><h3>اطلب تقييماً من آخر 10 مراجعين</h3><p>رسالة واتساب قصيرة بعد الزيارة، فيها رابط التقييم مباشرة.</p></div></div>
+  </div>
+
+  <div class="cta">
+    <h2>تبي نصلحها لك ونقيس الفرق كل شهر؟</h2>
+    <p>نشتغل على الأسباب كاملة، ونعيد نفس الأسئلة ونوريك النتيجة.</p>
+    <a class="btn" href="https://wa.me/966591734948">كلمنا على الواتساب</a>
+  </div>
+  <p class="foot">هيِّد · الإجابات من محركات الذكاء الاصطناعي تتغير مع الوقت، وهذا الفحص يعكس يومه. لا نضمن ظهوراً ولا ترتيباً.</p>
+</div>
+</body>
+</html>

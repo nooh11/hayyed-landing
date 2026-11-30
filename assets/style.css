@@ -237,3 +237,24 @@ footer.foot{padding:56px 0 100px;border-top:1px solid #1d1d21;background:#0B0B0D
 .art hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 .art blockquote{margin:0 0 20px;padding:14px 20px;border-right:3px solid var(--or);background:var(--bg2);border-radius:10px}
 .art .tblwrap{margin:0 0 24px}
+/* UX fixes 2026-11-30 */
+ul.clean.dk li{border-color:#26262a;color:#d9d4cc}ul.clean.dk li b{color:#fff}
+.final .formbox{position:relative;z-index:1}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #3a3a40;display:grid;place-items:center;font-weight:400;font-size:20px;line-height:1;color:var(--or2);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.paper .faq summary::after{border-color:#cfc7ba;color:#a84400}
+.cap.art-lead{font-weight:400}
+.rt{display:inline-block;margin-inline-start:10px;padding:2px 10px;border-radius:99px;background:#ffffff14;font-size:13px;color:#d9d4cc}
+.toc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 20px;margin:0 0 30px;max-width:780px}
+.toc summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17px}
+.toc ol{margin:0 0 12px;padding-right:22px;line-height:1.9}.toc a{color:#e2ddd4;text-decoration:none}.toc a:hover{color:var(--or2)}
+.art h2{scroll-margin-top:90px}
+@media (max-width:620px){.fgrid{grid-template-columns:1fr 1fr!important;gap:26px 18px}.fgrid>div:first-child{grid-column:1/-1}.faq summary{font-size:17px}.cap{font-size:17px;padding:16px 18px}}
+.toc summary{list-style:none;display:flex;align-items:center;justify-content:space-between}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";width:28px;height:28px;border-radius:50%;border:1px solid #3a3a40;display:grid;place-items:center;color:var(--or2);font-weight:400;transition:transform .2s}
+.toc[open] summary::after{transform:rotate(45deg)}
+.fgrid a span[dir=ltr]{white-space:nowrap}
+.final .cta-simple{position:relative;z-index:1}

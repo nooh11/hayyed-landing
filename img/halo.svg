@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<!-- هيِّد round 2: halo in our oranges only (#EE6200, #FF8A3D and their tints), dissolving into paper with grain. -->
+<defs>
+<radialGradient id="g" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#FFB27E" stop-opacity="1"/>
+<stop offset=".42" stop-color="#FF9A55" stop-opacity=".92"/>
+<stop offset=".72" stop-color="#FF8A3D" stop-opacity=".55"/>
+<stop offset="1" stop-color="#EE6200" stop-opacity="0"/>
+</radialGradient>
+<filter id="d" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="11" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="na"/>
+<feComposite in="SourceGraphic" in2="na" operator="arithmetic" k1="0" k2="3.4" k3="-3.4" k4=".55" result="m"/>
+<feComponentTransfer in="SourceGraphic" result="c"><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+<feComposite in="c" in2="m" operator="in"/>
+</filter>
+</defs>
+<ellipse cx="600" cy="400" rx="600" ry="400" fill="url(#g)" filter="url(#d)"/>
+</svg>

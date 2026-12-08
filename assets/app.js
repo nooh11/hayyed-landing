@@ -20,7 +20,7 @@ if(cv&&window.innerWidth>=820&&!(navigator.connection&&navigator.connection.save
     document.body.appendChild(s);};
   window.addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,300)})(go)});
 }
-/* simulation: «شوف وش يشوف عميلك» (maps / ChatGPT), data injected by build.py */
+/* simulation: «بعين عميلك» (maps / ChatGPT), data injected by build.py */
 var demo=$('#demo'),dj=$('#sim-data');
 if(demo&&dj){
   var D={};try{JSON.parse(dj.textContent).forEach(function(s){D[s.slug]=s})}catch(err){D=null}
@@ -77,14 +77,74 @@ if(seg){var sb=$$('button',seg),pc={bad:$('#pc-bad'),good:$('#pc-good')};
 var s3=$('#steps3');
 if(s3&&!reduce){var tick=false,upd=function(){tick=false;var r=s3.getBoundingClientRect(),vh=window.innerHeight;var p=(vh*.85-r.top)/(r.height+vh*.35);s3.style.setProperty('--p',Math.max(0,Math.min(1,p)).toFixed(3))};
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();}
-/* close mobile menu on link click / Esc */
-var mn=$('.mnav');if(mn){document.addEventListener('keydown',function(e){if(e.key==='Escape')mn.removeAttribute('open')});}
+/* ===== 2026-12-07: services (websites: sample-site switcher · automation: live board) ===== */
+var ws=$('#wstage'),wdj=$('#web-data');
+if(ws&&wdj){var W=null;try{W={};JSON.parse(wdj.textContent).forEach(function(d){W[d.slug]=d})}catch(err){W=null}
+  if(W){var wch=$$('.chipb',ws),wdv=$('.devs',ws);
+    var setw=function(k){var d=W[k];if(!d||ws.dataset.theme===k)return;
+      wch.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.s===k?'true':'false')});
+      var apply=function(){ws.dataset.theme=k;
+        $$('[data-w]',ws).forEach(function(el){var v=d[el.dataset.w];if(v!=null)el.textContent=v});
+        if(wdv)wdv.setAttribute('aria-label','مثال توضيحي: موقع '+d.chip+' على لابتوب وجوال، والأسماء مموّهة');};
+      if(reduce){apply();return}
+      ws.classList.add('fade');setTimeout(function(){apply();ws.classList.remove('fade')},230);};
+    wch.forEach(function(c){c.addEventListener('click',function(){setw(c.dataset.s)})});
+    setTimeout(function(){$$('img[loading=lazy]',ws).forEach(function(im){im.loading='eager'})},1200);}}
+var bw=$('#board-wrap'),bdj=$('#auto-data');
+if(bw&&bdj){var AD=null;try{AD=JSON.parse(bdj.textContent)}catch(err){AD=null}
+  if(AD){var AS={};AD.demos.forEach(function(d){AS[d.slug]=d});
+  var bcur='clinic',bi=0,btm=null,bvis=false,brow=null,bcnt={},paused=false;
+  var board=$('#board'),elist=$('.ev-list',bw),trs=$('.sh-rows',bw),bcap=$('.ex-cap',bw),brep=$('[data-k=rep]',bw),bch=$$('.chipb',bw),bp=$('.bd-pause',bw),kb={};
+  $$('.kpis [data-c]',bw).forEach(function(li){kb[li.dataset.c]=$('b',li)});
+  var es=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML};
+  var setK=function(k,v,anim){var b=kb[k];if(!b)return;b.textContent=v;if(anim){b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}};
+  var trim=function(box,max,fromEnd){while(box.children.length>max){box.removeChild(fromEnd?box.lastElementChild:box.firstElementChild)}};
+  var addEv=function(ev,anim){
+    var li=document.createElement('li');li.className='ev k-'+ev.k+(anim?' new':'');
+    li.innerHTML='<span class="ev-ic">'+AD.ic[ev.k]+'</span><div class="ev-tx"><b>'+es(ev.t)+'</b><span>'+es(ev.d)+'</span></div><div class="ev-st"><em class="'+(ev.ok?'ok':'nw')+'">'+es(ev.st)+'</em><time></time></div>';
+    elist.insertBefore(li,elist.firstChild);trim(elist,5,true);
+    $$('.ev',elist).forEach(function(x,i){var t=$('time',x);if(t)t.textContent=AD.times[Math.min(i,AD.times.length-1)]});
+    (ev.c||[]).forEach(function(k){bcnt[k]=(bcnt[k]||0)+1;setK(k,bcnt[k],anim)});
+    if(ev.row){var tr=document.createElement('tr');if(anim)tr.className='new';
+      tr.innerHTML='<td><b class="blur">'+es(ev.row[0])+'</b></td><td>'+es(ev.row[1])+'</td><td><em>'+es(ev.row[2])+'</em></td>';
+      trs.appendChild(tr);brow=tr;trim(trs,3,false)}
+    if(ev.set&&brow){var em=$('em',brow);if(em){em.textContent=ev.set;if(anim){brow.classList.remove('new');void brow.offsetWidth;brow.classList.add('new')}}}
+  };
+  var full=function(d){elist.innerHTML='';trs.innerHTML='';brow=null;var sn=(d.seed||[]).length;bcnt=d.base?{in:d.base.in,auto:d.base.auto,bell:d.base.bell,row:d.base.row}:{in:sn,auto:0,bell:0,row:sn};
+    (d.seed||[]).forEach(function(r){var tr=document.createElement('tr');tr.innerHTML='<td><b class="blur">'+es(r[0])+'</b></td><td>'+es(r[1])+'</td><td><em>'+es(r[2])+'</em></td>';trs.appendChild(tr)});
+    d.ev.forEach(function(ev){addEv(ev,false)});
+    for(var k in bcnt)setK(k,bcnt[k],false);
+    bcap.textContent=d.ex;var fl=$('.aflow',bw);if(fl&&d.flow)fl.innerHTML=d.flow.map(function(t){return '<li>'+es(t)+'</li>'}).join('');if(brep)brep.textContent=d.rep;bi=0;};
+  var tick=function(){var d=AS[bcur];addEv(d.ev[bi%d.ev.length],true);bi++;btm=setTimeout(tick,2600)};
+  var bgo=function(){if(reduce||paused||btm||!bvis)return;btm=setTimeout(tick,1200)};
+  var bhalt=function(){clearTimeout(btm);btm=null};
+  var bset=function(k){if(!AS[k])return;bhalt();bcur=k;
+    bch.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.s===k?'true':'false')});
+    full(AS[k]);if(!reduce){board.classList.remove('swap');void board.offsetWidth;board.classList.add('swap')}bgo();};
+  bch.forEach(function(c){c.addEventListener('click',function(){if(c.dataset.s!==bcur)bset(c.dataset.s)})});
+  $$('.ex-play').forEach(function(b){b.addEventListener('click',function(){bset(b.dataset.s);board.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})})});
+  if(bp){if(reduce)bp.hidden=true;bp.addEventListener('click',function(){paused=!paused;bp.setAttribute('aria-pressed',paused?'true':'false');bp.textContent=paused?(AD.pause||[])[1]||'شغّل الحركة':(AD.pause||[])[0]||'أوقف الحركة';if(paused)bhalt();else bgo()})}
+  full(AS[bcur]);
+  if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){bvis=e.isIntersecting;if(bvis)bgo();else bhalt()})},{threshold:.3}).observe(board)}
+  }}
+/* round 2: header line on scroll; menus close on outside click and Esc */
+var tp=$('.top');if(tp){var tsc=function(){tp.classList.toggle('scrolled',window.scrollY>8)};tsc();window.addEventListener('scroll',tsc,{passive:true})}
+$$('details.dd,details.mnav').forEach(function(d){
+  var shut=function(){d.open=false};
+  document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))shut()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){shut();var sm=$('summary',d);if(sm)sm.focus()}});
+  $$('a',d).forEach(function(a){a.addEventListener('click',shut)});
+  d.addEventListener('toggle',function(){if(d.open)$$('details.dd,details.mnav').forEach(function(o){if(o!==d)o.open=false})});
+});
 /* mobile sticky CTA: hide while the form is on screen */
-var mc=$('.mcta'),rq=$('#request'),hc=$('.hero .ctas');
-if(mc&&rq&&'IntersectionObserver' in window){var vis={};var upd=function(){mc.classList.toggle('hide',!!(vis.f||vis.h||vis.d))};
-  new IntersectionObserver(function(es){vis.f=es[0].isIntersecting;upd()}).observe(rq);
-  if(hc){vis.h=true;upd();new IntersectionObserver(function(es){vis.h=es[0].isIntersecting;upd()}).observe(hc)}
+var mc=$('.mcta'),rq=$('#request'),hc=$('.hhero .ctas')||$('.lhero .ctas')||$('.phero .ctas')||$('.nf .ctas');
+/* r3: the sticky button starts hidden (class in HTML) and shows only once the first-screen button has scrolled away
+   upward, never while it is on screen or still below; it hides again over the form and the demo's own button */
+if(mc&&(rq||hc)&&'IntersectionObserver' in window){var vis={};var upd=function(){mc.classList.toggle('hide',!!(vis.f||vis.h||vis.d))};
+  if(rq){new IntersectionObserver(function(es){vis.f=es[0].isIntersecting;upd()}).observe(rq)}
+  if(hc){vis.h=true;upd();new IntersectionObserver(function(es){var e=es[0];vis.h=e.isIntersecting||e.boundingClientRect.top>0;upd()},{rootMargin:'-72px 0px 0px 0px'}).observe(hc)}
   var dy=$('#demo .you');if(dy){new IntersectionObserver(function(es){vis.d=es[0].isIntersecting;upd()}).observe(dy)}}
+else if(mc){mc.classList.remove('hide')}
 /* form */
 var form=$('#lead-form');
 if(form){
@@ -99,26 +159,29 @@ if(form){
     var name=val('f-name').slice(0,80),office=val('f-office').slice(0,120),city=val('f-city').slice(0,60),sector=val('f-sector'),url=val('f-url').slice(0,300),phone=norm(val('f-phone'));
     var ok=[mark('f-name',!!name),mark('f-phone',!!phone),mark('f-office',!!office),mark('f-sector',!!sector),mark('f-city',!!city)];
     if(ok.indexOf(false)>-1){var bad=form.querySelector('[aria-invalid]');if(bad)bad.focus();return}
-    var btn=$('#send-btn'),txt=$('#send-txt');btn.disabled=true;txt.textContent='جاري الإرسال…';
+    if(!EP){ /* private preview: the form never reaches the live lead system */
+      $('#done-title').textContent='نسخة معاينة';$('#done-msg').textContent='النموذج في هذه النسخة لا يرسل شيئاً. في الموقع الحي يصلنا الطلب مباشرة.';
+      $('#wa-again').style.display='none';box.classList.add('sent');$('#done-title').focus();return}
+    var btn=$('#send-btn'),txt=$('#send-txt');btn.disabled=true;txt.textContent=form.dataset.sending;
     var fd=new FormData();
     fd.append('name',name);fd.append('phone',phone);fd.append('office',office);fd.append('city',city);fd.append('sector',sector);fd.append('areas',sector);fd.append('site_url',url);fd.append('source','hayyed.com/v2');
     fd.append('website',document.getElementById('f-hp').value);
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
     var fail=function(){
-      var full='السلام عليكم، أبغى فحص الظهور المجاني.\n\nالاسم: '+name+'\nالجوال: '+phone+'\nاسم النشاط: '+office+'\nالقطاع: '+sector+'\nالمدينة: '+city+(url?'\nالموقع أو الخرائط: '+url:'');
+      var full='السلام عليكم، أرغب في الفحص المجاني.\nالاسم: '+name+'\nالجوال: '+phone+'\nاسم النشاط: '+office+'\nالقطاع: '+sector+'\nالمدينة: '+city+(url?'\nالرابط: '+url:'');
       $('#wa-again').href='https://wa.me/'+WA+'?text='+encodeURIComponent(full);
-      $('#done-title').textContent='ما قدرنا نرسل الطلب';
-      $('#done-msg').textContent='صار خلل في الاتصال. أرسل بياناتك على الواتساب مباشرة وبنرد عليك.';
-      $('#wa-again').textContent='أرسلها على الواتساب';
+      $('#done-title').textContent=form.dataset.failT;
+      $('#done-msg').textContent=form.dataset.failM;
+      $('#wa-again-t').textContent=form.dataset.failB;
       box.classList.add('sent');$('#done-title').focus();};
     fetch(EP,{method:'POST',body:fd,signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){
       if(!j||!j.ok)throw 0;
-      $('#done-title').textContent='وصلنا طلبك';
-      $('#done-msg').textContent='بنجهّز فحص ظهور نشاطك ونرسله لك على الواتساب في الرقم اللي كتبته.';
-      $('#wa-again').href='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، أنا '+name+' من '+office+'. أرسلت طلب فحص الظهور من الموقع.');
-      $('#wa-again').textContent='تبي تكلمنا الحين؟ واتساب';
+      $('#done-title').textContent=form.dataset.okT;
+      $('#done-msg').textContent=form.dataset.okM;
+      $('#wa-again').href='https://wa.me/'+WA+'?text='+encodeURIComponent(form.dataset.okWa.replace('{name}',name).replace('{office}',office));
+      $('#wa-again-t').textContent=form.dataset.okB;
       form.reset();box.classList.add('sent');$('#done-title').focus();
-    }).catch(fail).finally(function(){clearTimeout(tm);btn.disabled=false;txt.textContent='اطلب الفحص المجاني'});
+    }).catch(fail).finally(function(){clearTimeout(tm);btn.disabled=false;txt.textContent=form.dataset.btn});
   });
 }
 })();

@@ -151,9 +151,9 @@ if(form){
   var box=form.closest('.formbox'),EP=form.dataset.endpoint,WA=form.dataset.wa;
   var norm=function(v){var n=(v||'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)}).replace(/\D/g,'');
     if(n.indexOf('00966')===0)n=n.slice(5);else if(n.indexOf('966')===0)n=n.slice(3);if(n.charAt(0)==='0')n=n.slice(1);return /^5\d{8}$/.test(n)?'0'+n:null};
-  var val=function(id){return document.getElementById(id).value.trim()};
+  var val=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
   var mark=function(id,ok){var el=document.getElementById(id),f=el.closest('.fld');f.classList.toggle('bad',!ok);if(ok)el.removeAttribute('aria-invalid');else el.setAttribute('aria-invalid','true');return ok};
-  $$('input,select',form).forEach(function(i){i.addEventListener('input',function(){mark(i.id,true);var f=i.closest('.fld');if(f)f.classList.remove('bad')});i.addEventListener('focus',function(){window.__hyForm=1})});
+  $$('input,select,textarea',form).forEach(function(i){i.addEventListener('input',function(){mark(i.id,true);var f=i.closest('.fld');if(f)f.classList.remove('bad')});i.addEventListener('focus',function(){window.__hyForm=1})});
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=val('f-name').slice(0,80),office=val('f-office').slice(0,120),city=val('f-city').slice(0,60),sector=val('f-sector'),url=val('f-url').slice(0,300),phone=norm(val('f-phone'));
@@ -166,9 +166,10 @@ if(form){
     var fd=new FormData();
     fd.append('name',name);fd.append('phone',phone);fd.append('office',office);fd.append('city',city);fd.append('sector',sector);fd.append('areas',sector);fd.append('site_url',url);fd.append('source','hayyed.com/v2');
     fd.append('website',document.getElementById('f-hp').value);
+    fd.append('kind',form.dataset.kind||'check');var nt=document.getElementById('f-notes');if(nt)fd.append('notes',nt.value.trim().slice(0,300));
     var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},15000);
     var fail=function(){
-      var full='السلام عليكم، أرغب في الفحص المجاني.\nالاسم: '+name+'\nالجوال: '+phone+'\nاسم النشاط: '+office+'\nالقطاع: '+sector+'\nالمدينة: '+city+(url?'\nالرابط: '+url:'');
+      var full=(form.dataset.failIntro||'السلام عليكم، أرغب في الفحص المجاني.')+'\nالاسم: '+name+'\nالجوال: '+phone+'\nاسم النشاط: '+office+'\nالقطاع: '+sector+'\nالمدينة: '+city+(url?'\nالرابط: '+url:'');
       $('#wa-again').href='https://wa.me/'+WA+'?text='+encodeURIComponent(full);
       $('#done-title').textContent=form.dataset.failT;
       $('#done-msg').textContent=form.dataset.failM;

@@ -12,7 +12,7 @@
 
 /* ---------- 1. tokens ---------- */
 :root{
- --paper:#F7F4EF;--card:#fff;--ink:#111;--ink2:#55524D;--ink3:#67635D;--line:#E6E0D6;--line2:#D3CBBF;--field:#8F887E;
+ --paper:#FAFAF8;--card:#fff;--ink:#111;--ink2:#55524D;--ink3:#67635D;--line:#E8E7E3;--line2:#D8D6D0;--field:#8F887E;
  --or:#EE6200;--or2:#FF8A3D;--peach:#FCE7D6;--peach2:#FEF5EE;
  --black:#111;--black2:#1A1918;--dline:#2F2D2A;--on-dark:#F7F4EF;--on-dark2:#B9B3AA;
  --ok-bg:#E3F1E7;--ok:#14532D;--no-bg:#FCE7D6;--no:#8A3200;
@@ -509,8 +509,8 @@ table.cmp tr:last-child>*{border-bottom:0}
 html:not(.js) .chips{display:none}
 .st-tag{margin:16px 0 0;text-align:center}
 .wstage{width:min(1040px,100%);--sb:#F3F9F8;--sp:#0F766E;--sa:#8FDCCF;--si:#0B2B29;--sm:#4b6664}
-.wstage[data-theme=law]{--sb:#F6F1E7;--sp:#1E2A3B;--sa:#C9A36A;--si:#1E2A3B;--sm:#5d6470}
-.wstage[data-theme=store]{--sb:#FBF4EC;--sp:#5B1A2B;--sa:#D9B27C;--si:#2A1016;--sm:#6e5a5e}
+.wstage[data-theme=law]{--sb:#F4F4F2;--sp:#1C1C1C;--sa:#A9A59D;--si:#1C1C1C;--sm:#5F5E5A}
+.wstage[data-theme=store]{--sb:#F6F0E8;--sp:#1B1512;--sa:#B8894F;--si:#1B1512;--sm:#6B6259}
 .devs-in{position:relative;height:572px}
 .laptop{position:absolute;right:30px;top:0;width:820px}
 .lt-screen{background:#0f0f11;border:10px solid #1b1b1f;border-bottom-width:14px;border-radius:18px 18px 0 0;box-shadow:0 0 0 1px #2c2c31,0 50px 100px -50px rgba(72,38,16,.65);overflow:hidden}
@@ -1136,3 +1136,66 @@ body:has(details.mnav[open]) .mcta{transform:translateY(110%)}
 @media (max-width:620px){.fw2{left:auto;right:0}.fw3{right:auto;left:0}}
 /* r8 (QA-R8): the footer WhatsApp line was 8px wider than its column at 390; on narrow columns the number drops under «واتساب:» instead of spilling past the page margin */
 @media (max-width:620px){.fgrid a[href^="https://wa.me"]{flex-wrap:wrap;column-gap:.25em;line-height:1.6;padding:6px 0}}
+/* ---------- 2026-12-09 calm restyle (ref munjiz.ai: white base, one accent used sparingly, soft corner glows) ---------- */
+.halo{display:none}
+.ph-s::before{opacity:.12}
+.hhero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(560px 380px at 6% 34%,rgba(238,98,0,.07),transparent 70%),radial-gradient(620px 420px at 96% 4%,rgba(255,138,61,.07),transparent 70%)}
+.hhero>.wrap{position:relative;z-index:1}
+.hhero .lbadges{margin-top:clamp(40px,5vw,64px)}
+.final{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.final::after{background:radial-gradient(520px 340px at 8% 90%,rgba(238,98,0,.08),transparent 70%),radial-gradient(520px 340px at 92% 10%,rgba(255,138,61,.07),transparent 70%);opacity:1;mix-blend-mode:normal}
+.final::before{display:none}
+@media (min-width:901px){.ph-form .ph-t h1{font-size:clamp(30px,3.1vw,41px)}}
+@media (min-width:901px){.phero h1,.phero .ph-in h1,.lh-svc h1,.ph-form .ph-t h1{font-size:clamp(28px,3vw,40px)}}
+/* ---------- 2026-12-09 (Noah): no underline anywhere; the second line of a heading takes the second colour; one centred hero ---------- */
+.hl{text-decoration:none!important;animation:none!important}.hl::after{content:none!important}
+.l2{color:var(--or)}
+.lh-c .crumb ol,.ph-c .crumb ol{justify-content:center}
+.lh-head{max-width:1080px;margin:0 auto;text-align:center}
+.lh-eye{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;font-size:15px;font-weight:600;color:var(--or);letter-spacing:0}
+.lh-eye::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+.lh-head h1,.lh-svc .lh-head h1,.ph-c .lh-head h1{font-size:var(--t-display);line-height:1.2;margin:0}
+.lh-head .sub{font-size:var(--t-lead);color:var(--ink2);line-height:1.85;max-width:640px;margin:22px auto 0}
+.lh-head .ctas{justify-content:center;margin-top:32px}
+.lh-head .hnote{text-align:center;margin-top:14px}
+.lh-c .lstage{margin-top:clamp(40px,5vw,72px)}
+.ph-c{text-align:center}
+.ph-c .ph-below{max-width:620px;margin:clamp(40px,5vw,64px) auto 0;text-align:start}
+@media (max-width:900px){.lh-head h1,.lh-svc .lh-head h1,.ph-c .lh-head h1{font-size:clamp(30px,8.4vw,38px);line-height:1.3}}
+
+/* ---------- 2026-12-09 (Noah, ref munjiz): one heading system: small pill above, two lines, the second in orange ---------- */
+.ey{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink2);box-shadow:0 1px 2px rgba(17,17,17,.04)}
+.ey i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--or)}
+.final .ey,.lh-head .ey{margin-inline:auto}
+.dark .ey{background:rgba(255,255,255,.06);border-color:var(--dline);color:var(--on-dark2);box-shadow:none}
+/* the website example on the home card follows the first example (law: black and grey) */
+.sv-web{--sb:#F4F4F2;--sp:#1C1C1C;--sa:#A9A59D;--si:#1C1C1C;--sm:#5F5E5A}
+/* «بعين عميلك»: the AI panel names the assistants people ask */
+.engs{display:flex;gap:2px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0 0 16px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.engs::-webkit-scrollbar{display:none}
+.eng{flex:none;border:0;background:none;padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;line-height:1.4;color:var(--ink3);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.eng[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,17,17,.12)}
+.eng:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+[data-k=ai_res]{transition:opacity .18s}
+[data-k=ai_res].swap{opacity:.15}
+.ey{white-space:nowrap}
+/* ---------- 2026-12-09 (Noah): more air between the two lines of every heading ---------- */
+.hhero h1,.phero h1,.lhero h1,.ph-in h1,.lh-head h1,.lh-svc .lh-head h1,.ph-c .lh-head h1,.ph-form .ph-t h1{line-height:1.42}
+.sh h2,.sec>.wrap>h2,.d-side h2,.hb-l h2,.ours2 h2,.final h2,.faq-sec .sh h2,.cmpl-h,.ab-row h2,.how h2{line-height:1.45}
+.l2{display:inline-block;margin-top:.06em}
+@media (max-width:900px){.hhero h1,.lh-head h1,.lh-svc .lh-head h1,.ph-c .lh-head h1{line-height:1.45}}
+
+/* ---------- 2026-12-09 (Noah): the website examples are our designed templates (law «مكين», clinic «بسمة الخليج», store «سُحُب») ---------- */
+.site.shots{padding:0;background:#111}
+.site.shots img,.msite.shots img{display:none;width:100%;height:100%;object-fit:cover;object-position:top center}
+.msite.shots{padding:0}
+.wstage[data-theme=law] .shot-law,.wstage[data-theme=clinic] .shot-clinic,.wstage[data-theme=eng] .shot-eng{display:block}
+.sv-web .mb{overflow:hidden;padding:0}
+.sv-web .mb-shot{display:block;width:100%;height:calc(100% - 14px);object-fit:cover;object-position:top center}
+.sv-web .mp{overflow:hidden;padding:0}
+.sv-web .mp-shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:12px}
+@media (max-width:480px){.phero .ph-in h1{font-size:clamp(26px,7.2vw,30px)}}
+.cmpl-h{font-size:min(var(--t-h2),40px);line-height:1.45}
+.ours-dev{position:relative}
+.ours-dev img{display:block;width:100%;height:auto}
+@media (min-width:901px){.ours-dev{margin-inline-start:-4%;width:108%}}

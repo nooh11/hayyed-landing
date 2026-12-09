@@ -85,7 +85,7 @@ if(ws&&wdj){var W=null;try{W={};JSON.parse(wdj.textContent).forEach(function(d){
       wch.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.s===k?'true':'false')});
       var apply=function(){ws.dataset.theme=k;
         $$('[data-w]',ws).forEach(function(el){var v=d[el.dataset.w];if(v!=null)el.textContent=v});
-        if(wdv)wdv.setAttribute('aria-label','مثال توضيحي: موقع '+d.chip+' على لابتوب وجوال، والأسماء مموّهة');};
+        if(wdv)wdv.setAttribute('aria-label','مثال توضيحي: موقع '+d.chip+' على لابتوب وجوال، بأسماء افتراضية');};
       if(reduce){apply();return}
       ws.classList.add('fade');setTimeout(function(){apply();ws.classList.remove('fade')},230);};
     wch.forEach(function(c){c.addEventListener('click',function(){setw(c.dataset.s)})});
@@ -184,4 +184,13 @@ if(form){
     }).catch(fail).finally(function(){clearTimeout(tm);btn.disabled=false;txt.textContent=form.dataset.btn});
   });
 }
+})();
+
+/* 2026-12-09 «بعين عميلك»: one answer, several assistants. Each assistant may name the same businesses in a different order. */
+(function(){var demo=document.getElementById('demo');if(!demo)return;var bs=[].slice.call(demo.querySelectorAll('.eng'));if(!bs.length)return;
+  var cur=0,cap=demo.querySelector('[data-k=ai_cap]'),ol=demo.querySelector('[data-k=ai_res]');
+  var mark=function(i){bs.forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false')});if(cap)cap.textContent=bs[i].getAttribute('data-cap')};
+  bs.forEach(function(b,i){b.addEventListener('click',function(){if(i===cur)return;var li=ol?[].slice.call(ol.children):[];var n=li.length;mark(i);
+    if(n>1){var step=((i-cur)%n+n)%n;ol.classList.add('swap');setTimeout(function(){for(var s=0;s<step;s++)ol.appendChild(ol.firstElementChild);ol.classList.remove('swap')},180)}cur=i})});
+  demo.addEventListener('click',function(e){var t=e.target.closest?e.target.closest('[data-s]'):null;if(t&&!t.classList.contains('eng')){cur=0;mark(0)}});
 })();

@@ -1,8 +1,9 @@
-/* عدّاد زيارات مجهول بلا كوكيز: مصدر الزيارة، نوع الجهاز، المنطقة الزمنية، مدة البقاء، عمق التمرير، ضغطات واتساب، بدء النموذج. تفاصيل في صفحة الخصوصية. لاستثناء جهازك افتح الموقع مرة بـ ?me=1 */
+/* Google Analytics (G-S7NP1G8YF3، أُضيف 2026-12-21 بطلب نوح) + عدّاد زيارات مجهول بلا كوكيز: مصدر الزيارة، نوع الجهاز، المنطقة الزمنية، مدة البقاء، عمق التمرير، ضغطات واتساب، بدء النموذج. تفاصيل في صفحة الخصوصية. لاستثناء جهازك افتح الموقع مرة بـ ?me=1 */
 (function(){try{
 var E="https://n8n.158-101-230-99.sslip.io/webhook/hayyed-hit";
 var q=new URLSearchParams(location.search);
 try{if(q.get("me")==="1")localStorage.setItem("hy_me","1");if(localStorage.getItem("hy_me"))return}catch(e){}
+var GA="G-S7NP1G8YF3";window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag("js",new Date());window.gtag("config",GA);var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(g);
 var n=0;try{if(!localStorage.getItem("hy_v")){localStorage.setItem("hy_v","1");n=1}}catch(e){}
 var r="";try{r=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
 var u=(q.get("utm_source")||q.get("src")||"").slice(0,30);

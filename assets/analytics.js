@@ -1,4 +1,4 @@
-/* Google Analytics (G-S7NP1G8YF3، أُضيف 2026-12-21 بطلب نوح) + عدّاد زيارات مجهول بلا كوكيز: مصدر الزيارة، نوع الجهاز، المنطقة الزمنية، مدة البقاء، عمق التمرير، ضغطات واتساب، بدء النموذج. تفاصيل في صفحة الخصوصية. لاستثناء جهازك افتح الموقع مرة بـ ?me=1 */
+/* Google Analytics (G-S7NP1G8YF3، أُضيف 2026-12-21 بطلب نوح) + عدّاد زيارات مجهول بلا كوكيز: مصدر الزيارة، نوع الجهاز، المنطقة الزمنية، مدة البقاء، عمق التمرير، ضغطات واتساب، بدء النموذج. ويرسل لـ GA حدثين: whatsapp_click وgenerate_lead (2026-12-23). تفاصيل في صفحة الخصوصية. لاستثناء جهازك افتح الموقع مرة بـ ?me=1 */
 (function(){try{
 var E="https://n8n.158-101-230-99.sslip.io/webhook/hayyed-hit";
 var q=new URLSearchParams(location.search);
@@ -18,6 +18,6 @@ document.addEventListener("visibilitychange",function(){if(document.hidden){end(
 window.addEventListener("pagehide",end);
 function sc(){var h=document.documentElement.scrollHeight-window.innerHeight;var p=h>0?Math.round(window.scrollY/h*100):100;if(p>maxS)maxS=p}
 window.addEventListener("scroll",sc,{passive:true});sc();
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(a&&/wa\.me|api\.whatsapp/.test(a.href))cw=1},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(a&&/wa\.me|api\.whatsapp/.test(a.href)){cw=1;try{window.gtag("event","whatsapp_click",{page_path:location.pathname})}catch(x){}}},true);
 document.addEventListener("focusin",function(e){if(e.target&&/^f-/.test(e.target.id||""))cf=1});
 }catch(e){}})();

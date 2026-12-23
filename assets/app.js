@@ -181,6 +181,7 @@ if(form){
       $('#done-msg').textContent=form.dataset.okM;
       $('#wa-again').href='https://wa.me/'+WA+'?text='+encodeURIComponent(form.dataset.okWa.replace('{name}',name).replace('{office}',office));
       $('#wa-again-t').textContent=form.dataset.okB;
+      try{if(window.gtag)window.gtag('event','generate_lead',{page_path:location.pathname,form:form.dataset.kind||''})}catch(x){}
       form.reset();box.classList.add('sent');$('#done-title').focus();
     }).catch(fail).finally(function(){clearTimeout(tm);btn.disabled=false;txt.textContent=form.dataset.btn});
   });

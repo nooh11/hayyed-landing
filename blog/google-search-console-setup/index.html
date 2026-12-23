@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="hd-serif">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وش تشوف في Search Console أول أسبوع؟ | هيِّد</title>
+<meta name="description" content="أول أسبوع بعد ربط موقعك بـ Search Console بتلقى الأرقام شبه فاضية، وهذا طبيعي. الأهم الحين تتأكد إن ملكية الحساب باسمك أنت، والمصمم يدخل بصلاحية أقل.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://hayyed.com/blog/google-search-console-setup/">
+<meta name="theme-color" content="#F7F4EF">
+<meta property="og:type" content="article"><meta property="og:locale" content="ar_SA"><meta property="og:site_name" content="هيِّد">
+<meta property="og:title" content="وش تشوف في Search Console أول أسبوع؟ | هيِّد"><meta property="og:description" content="أول أسبوع بعد ربط موقعك بـ Search Console بتلقى الأرقام شبه فاضية، وهذا طبيعي. الأهم الحين تتأكد إن ملكية الحساب باسمك أنت، والمصمم يدخل بصلاحية أقل."><meta property="og:url" content="https://hayyed.com/blog/google-search-console-setup/">
+<meta property="og:image" content="https://hayyed.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="هيِّد: موقع يليق بك، وحضور في جوجل وChatGPT.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/symbol.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/thmanyah-sans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/thmanyah-sans-Black.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/assets/hayyed.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://hayyed.com/#org",
+   "name": "هيِّد",
+   "alternateName": [
+    "Hayyed",
+    "هيد",
+    "هيّد"
+   ],
+   "url": "https://hayyed.com/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://hayyed.com/img/logo-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "description": "هيِّد استوديو سعودي لتصميم المواقع وأتمتة الأعمال، وتضيف إلى الموقع ميزة الظهور في خرائط جوجل وإجابات الذكاء الاصطناعي مثل ChatGPT وملخصات جوجل.",
+   "slogan": "هيِّد وخلّك حاضر",
+   "founder": {
+    "@type": "Person",
+    "name": "نوح",
+    "jobTitle": "مؤسس هيِّد"
+   },
+   "areaServed": [
+    {
+     "@type": "AdministrativeArea",
+     "name": "المنطقة الشرقية",
+     "alternateName": "Eastern Province",
+     "containedInPlace": {
+      "@type": "Country",
+      "name": "المملكة العربية السعودية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "الدمام",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "الخبر",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "الظهران",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "القطيف",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "سيهات",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "صفوى",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "الأحساء",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "الجبيل",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "حفر الباطن",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "رأس تنورة",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "بقيق",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "الخفجي",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "City",
+     "name": "النعيرية",
+     "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "المنطقة الشرقية"
+     }
+    },
+    {
+     "@type": "Country",
+     "name": "المملكة العربية السعودية"
+    }
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "SA"
+   },
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "telephone": "+966591734948",
+     "availableLanguage": [
+      "ar"
+     ],
+     "areaServed": "SA"
+    }
+   ],
+   "knowsAbout": [
+    "تصميم المواقع",
+    "أتمتة الأعمال",
+    "GEO",
+    "تحسين الظهور في إجابات الذكاء الاصطناعي",
+    "ChatGPT",
+    "Google AI Overviews",
+    "تحسين محركات البحث SEO",
+    "السيو المحلي"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "خدمات هيِّد",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "تصميم المواقع",
+       "url": "https://hayyed.com/websites/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "أتمتة الأعمال",
+       "url": "https://hayyed.com/automation/"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "ميزة الظهور في جوجل والذكاء الاصطناعي (GEO)",
+       "url": "https://hayyed.com/geo/"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://hayyed.com/#website",
+   "url": "https://hayyed.com/",
+   "name": "هيِّد",
+   "alternateName": [
+    "Hayyed",
+    "هيد"
+   ],
+   "inLanguage": "ar",
+   "publisher": {
+    "@id": "https://hayyed.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://hayyed.com/blog/google-search-console-setup/#webpage",
+   "url": "https://hayyed.com/blog/google-search-console-setup/",
+   "name": "وش تشوف في Search Console أول أسبوع؟ | هيِّد",
+   "description": "أول أسبوع بعد ربط موقعك بـ Search Console بتلقى الأرقام شبه فاضية، وهذا طبيعي. الأهم الحين تتأكد إن ملكية الحساب باسمك أنت، والمصمم يدخل بصلاحية أقل.",
+   "inLanguage": "ar",
+   "isPartOf": {
+    "@id": "https://hayyed.com/#website"
+   },
+   "about": {
+    "@id": "https://hayyed.com/#org"
+   },
+   "dateModified": "2026-12-09",
+   "breadcrumb": {
+    "@id": "https://hayyed.com/blog/google-search-console-setup/#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://hayyed.com/blog/google-search-console-setup/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "الرئيسية",
+     "item": "https://hayyed.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "المقالات",
+     "item": "https://hayyed.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "وش تشوف في Search Console أول أسبوع؟",
+     "item": "https://hayyed.com/blog/google-search-console-setup/"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://hayyed.com/blog/google-search-console-setup/#article",
+   "headline": "وش تشوف في Search Console أول أسبوع؟",
+   "description": "أول أسبوع بعد ربط موقعك بـ Search Console بتلقى الأرقام شبه فاضية، وهذا طبيعي. الأهم الحين تتأكد إن ملكية الحساب باسمك أنت، والمصمم يدخل بصلاحية أقل.",
+   "inLanguage": "ar",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "mainEntityOfPage": {
+    "@id": "https://hayyed.com/blog/google-search-console-setup/#webpage"
+   },
+   "author": {
+    "@id": "https://hayyed.com/#org"
+   },
+   "publisher": {
+    "@id": "https://hayyed.com/#org"
+   },
+   "image": "https://hayyed.com/img/og.jpg"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "كيف اربط موقعي بجوجل سيرش كونسول؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "تضيف موقعك من صفحة Search Console، وتختار نوعه: «نطاق» يغطي كل نسخ الموقع ويحتاج سجل DNS عند مزوّد الدومين، أو «بادئة عنوان URL» وفيه طرق أسهل مثل ملف HTML أو علامة في الصفحة. بعدها تثبت الملكية، وترسل خريطة الموقع إذا عندك. وقوقل يقول: «من المفترَض أن يبدأ ظهور البيانات في موقعك الإلكتروني خلال بضعة أيام» (قوقل)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "أعطي المصمم صلاحية مالك في Search Console؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "الأسلم لا. خلّ الملكية لك، وأضف المصمم «مستخدم بحقوق كاملة» وقت الشغل، وهذا يكفيه يطلب فهرسة الصفحات. والمالك هو اللي يقدر «إضافة وإزالة مستخدمين آخرين وضبط الإعدادات»، وقوقل يقول: «لا يمكنك منح أذونات للمستخدمين الآخرين إلا إذا كنت مالك الموقع الإلكتروني» (قوقل)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Search Console يقول الصفحة مفهرسة، ليش ما ألقاها في قوقل؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأن الفهرسة تخلي الصفحة مؤهلة تطلع، وما تعني إنها بتطلع في كل بحث. قوقل يقول: «لا تشكّل فهرسة الصفحة ضمانةً لظهورها في نتائج البحث»، لأن النتائج تتغير حسب سجل بحث كل شخص وموقعه ومتغيرات ثانية. وإذا الصفحة مفهرسة، يقول: «يمكنك الافتراض بأنّه مفهرس ومؤهّل للظهور في نتائج البحث» (قوقل)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هل Search Console يوريني ظهوري في ChatGPT؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لا. تقرير الذكاء الاصطناعي فيه يغطي «النبذات باستخدام الذكاء الاصطناعي» و«وضع AI» في بحث قوقل بس، وقوقل يقول إنه ما يتضمن «بيانات من تطبيق Gemini أو منتجات Google الأخرى غير \"بحث Google\"» (قوقل). وظهورك في ChatGPT تفحصه بنفسك بأسئلة عميلك."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<noscript><style>.mcta.hide{transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="/" aria-label="هيِّد، الصفحة الرئيسية"><img src="/img/logo-on-light.svg" alt="هيِّد" width="120" height="34"></a>
+<nav class="links" aria-label="التنقل الرئيسي"><a href="/websites/">تصميم المواقع</a><a href="/automation/">الأتمتة</a><a href="/geo/">الظهور في جوجل</a><details class="dd"><summary>القطاعات<i class="dd-c" aria-hidden="true"></i></summary><div class="dd-p"><a href="/clinics/">العيادات</a><a href="/law/">المحاماة</a><a href="/real-estate/">العقار</a><a href="/engineering/">الاستشارات الهندسية</a></div></details><a href="/work/">أعمالنا</a><a href="/about/">من نحن</a></nav>
+<a class="btn btn-or btn-arw btn-sm nav-cta" href="/free-check/#request">اطلب فحصك المجاني <span class="arw" aria-hidden="true">←</span></a>
+<details class="mnav"><summary aria-label="القائمة"><span class="mn-i" aria-hidden="true"><i></i><i></i></span><span class="mn-t">القائمة</span></summary><nav class="sheetm" aria-label="القائمة"><a href="/websites/">تصميم المواقع</a><a href="/automation/">الأتمتة</a><a href="/geo/">الظهور في جوجل</a><a href="/#sectors">القطاعات</a><a href="/work/">أعمالنا</a><a href="/about/">من نحن</a><a class="btn btn-or btn-arw" href="/free-check/#request">اطلب فحصك المجاني <span class="arw" aria-hidden="true">←</span></a></nav></details>
+</div></header><section class="phero"><div class="wrap"><nav class="crumb" aria-label="مسار التصفح"><ol><li><a href="/">الرئيسية</a></li><li><a href="/blog/">المقالات</a></li><li aria-current="page">وش تشوف في Search Console أول أسبوع؟</li></ol></nav><div class="ph-in"><h1>وش تشوف في Search Console أول أسبوع؟</h1><p class="sub">أول أسبوع بعد ربط موقعك بـ Search Console بتلقى الأرقام شبه فاضية، وهذا طبيعي. الأهم الحين تتأكد إن ملكية الحساب باسمك أنت، والمصمم يدخل بصلاحية أقل.</p><p class="upd"><span>آخر تحديث: 9 ديسمبر 2026</span> · <span>قراءة 5 دقائق</span></p></div></div></section><main id="main"><article class="sec tight"><div class="wrap"><div class="g12 read"><div class="c8 rd-main"><p class="art-ask">«المصمم قال إنه ربط موقع العيادة بـ Search Console من أسبوع. فتحته، وكل الأرقام صفر أو قريبة منه. الموقع فيه مشكلة؟ ووش المفروض أشوف فيه؟»</p><p class="cap art-lead">الجواب المختصر: أرقام قليلة في أول أسبوع شي متوقع. قوقل يقول إن البيانات تبدأ تظهر «خلال بضعة أيام»، وإن الموقع الجديد قد يحتاج «أسبوع تقريبًا» قبل ما يبدأ الزحف إليه وفهرسته. فلا تحكم على موقعك من الرسم البياني هالأسبوع. تأكد من شيئين بس: إن ملكية الحساب باسمك أنت، وإن قوقل قرأ خريطة الموقع وفهرس صفحتك الرئيسية. وبعدها يكفيك تفتحه مرة بالشهر تقريباً، مثل ما ينصح قوقل.</p><details class="toc toc-m"><summary>محتويات المقال (8)</summary><ol><li><a href="#s1">ليش أرقام Search Console صفر أول أسبوع؟</a></li><li><a href="#s5">أي نوع موقع تضيف في Search Console؟</a></li><li><a href="#s9">مين لازم يكون مالك الحساب؟</a></li><li><a href="#s15">كيف تربط موقعك بـ Search Console خطوة خطوة؟</a></li><li><a href="#s18">وش تفتح في Search Console أول أسبوع؟</a></li><li><a href="#s24">وش تقرير الذكاء الاصطناعي في Search Console؟</a></li><li><a href="#s27">تبي الأرقام توصلك بدون ما تفتحه؟</a></li><li><a href="#s30">كم مرة تفتح Search Console؟</a></li></ol></details><div class="prose art"><p>إذا موقعك ما يطلع في قوقل أصلاً، ابدأ من <a href="/blog/get-website-on-google/">كيف أخلي موقعي يطلع في بحث قوقل؟</a>. هنا اللي يصير بعد الربط.</p>
+<h2 id="s1">ليش أرقام Search Console صفر أول أسبوع؟</h2>
+<p>لأن الأداة تبدأ تجمع من يوم إضافة الموقع، والأرقام تتراكم ببطء. قوقل يقول: «يتم جمع البيانات الخاصة بالموقع الإلكتروني فور إضافته إلى Search Console، حتى قبل الشروع في إثبات ملكيته. ومع ذلك، يستغرق بدء تراكم البيانات في الموقع الإلكتروني بضعة أيام» (<a href="https://support.google.com/webmasters/answer/9008080?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>تقرير الأداء يفتح لك على «آخر ثلاثة أشهر». فأسبوعك الأول خط قصير في آخر الرسم، وجزء منه منقّط. الجزء المنقّط بيانات «أولية»، يعني «لا تزال قيد الجمع وقد تتغيّر خلال الساعات القليلة المقبلة» (<a href="https://support.google.com/webmasters/answer/7576553?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>مرت أيام وما فيه شي؟ قوقل يذكر سببين: الموقع «لم يظهر بعد في "بحث Google"»، أو إنك أضفت الرابط بصيغة غلط، مثل http بدل https.</p>
+<h2 id="s5">أي نوع موقع تضيف في Search Console؟</h2>
+<p>«نطاق»، إذا تقدر تدخل إعدادات الدومين. هذا النوع يغطي الموقع بكل نسخه، مع www وبدونها. قوقل يقول إنه يتضمن «جميع النطاقات الفرعية (m وwww وما إلى ذلك) وعدة بروتوكولات»، وإثباته يكون «باستخدام سجلّ نظام أسماء النطاقات فقط» (<a href="https://support.google.com/webmasters/answer/34592?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>النوع الثاني اسمه «بادئة عنوان URL»، وطرق إثباته أسهل: ملف HTML ترفعه للموقع، أو علامة في الصفحة الرئيسية، أو كود قوقل أناليتكس إذا كان موجود. بس يغطي الصيغة اللي كتبتها بالضبط. أضفت https://example.com؟ أجل الرابط اللي فيه www ما يدخل.</p>
+<p>ونصيحة من قوقل نفسه: «نقترح عليك إضافة أكثر من طريقة واحدة لإثبات الملكية كخطوة احترازية». ومثالهم يصير كثير مع المواقع: أحد يعدّل قالب الصفحة، فتضيع علامة الإثبات معه، وتطلع من حسابك وأنت ما تدري.</p>
+<h2 id="s9">مين لازم يكون مالك الحساب؟</h2>
+<p>أنت، بحساب قوقل حقك. المالك هو الوحيد اللي يضيف ناس ويشيلهم: «لا يمكنك منح أذونات للمستخدمين الآخرين إلا إذا كنت مالك الموقع الإلكتروني» (<a href="https://support.google.com/webmasters/answer/7687615?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>والأخطر من كذا: لو المصمم المالك الوحيد وانقطع التواصل معه، ما تقدر تضيف أحد ولا تشيل أحد، وترجع تثبت الملكية من جديد بنفسك، وهذا يحتاج توصل لملفات الموقع أو للدومين.</p>
+<p>الأذونات ثلاثة، ولكل واحد ناسه:</p>
+<div class="tblwrap"><table class="cmp"><thead><tr><th>الإذن</th><th>وش يقدر</th><th>يناسب مين</th></tr></thead><tbody><tr><td>مالك</td><td>«التحكّم الكامل»: يضيف ويشيل المستخدمين ويغيّر الإعدادات</td><td>أنت، صاحب النشاط</td></tr><tr><td>مستخدم بحقوق كاملة</td><td>«حقوق عرض لكل البيانات ويمكنه اتخاذ بعض الإجراءات»</td><td>المصمم أو الوكالة وقت الشغل</td></tr><tr><td>مستخدم بحقوق محدّدة (Restricted)</td><td>«حقوق عرض بسيطة لمعظم البيانات»</td><td>أداة تقارير، أو شريك يبي يشوف الأرقام بس</td></tr></tbody></table></div>
+<p>تبي توري أحد رقم بسرعة؟ في تقرير الأداء زر «مشاركة»، ورابطه يفتح «العرض الحالي للتقرير فقط»، بدون أي صلاحية على حسابك.</p>
+<h2 id="s15">كيف تربط موقعك بـ Search Console خطوة خطوة؟</h2>
+<p>خمس خطوات، كلها من مساعدة قوقل حتى ديسمبر 2026:</p>
+<ol><li><strong>أضف الموقع.</strong> من أداة اختيار المواقع فوق، اختر «+ إضافة موقع إلكتروني».</li><li><strong>اختر النوع وأثبت الملكية.</strong> وإذا ما خلصت، فيه زر «إثبات الملكية لاحقًا» يحفظ اللي سويته.</li><li><strong>أرسل خريطة الموقع</strong> من تقرير Sitemaps، إذا موقعك فيه ملف sitemap.xml. قوقل يقول: «يمكن أن يكتشف محرّك بحث Google صفحات من موقعك الإلكتروني بدون هذه الخطوة. ومع ذلك، قد يؤدي إرسال خريطة الموقع باستخدام Search Console إلى تسريع عملية اكتشاف موقعك الإلكتروني» (<a href="https://developers.google.com/search/docs/monitor-debug/search-console-start?hl=ar" target="_blank" rel="noopener">قوقل</a>).</li><li><strong>اطلب فهرسة الصفحة الرئيسية</strong> من أداة فحص عنوان URL. قوقل يقول عن الموقع الجديد: «إنّ أفضل خطوة يمكنك البدء بها هي طلب فهرسة صفحتك الرئيسية» (<a href="https://support.google.com/webmasters/answer/7440203?hl=ar" target="_blank" rel="noopener">قوقل</a>).</li><li><strong>أضف اللي يشتغلون معك</strong> من «الإعدادات» ثم «المستخدمون والأذونات»، كل واحد بالإذن اللي يحتاجه.</li></ol>
+<h2 id="s18">وش تفتح في Search Console أول أسبوع؟</h2>
+<p>ثلاثة أماكن، ولكل مكان سؤال واحد.</p>
+<p><strong>تقرير Sitemaps: قوقل قرأ الملف؟</strong> الحالة اللي تبيها «تمت العملية بنجاح». وجنبها رقم «الصفحات التي تم اكتشافها»، وهذا عدد الروابط اللي قراها قوقل في الملف. المفهرس رقم ثاني، وقوقل يقول: «ما مِن ضمان بأنّ عملية الزحف والفهرسة من قِبل Google قد تمت أو ستتم» لكل رابط في الخريطة (<a href="https://support.google.com/webmasters/answer/7451001?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p><strong>فحص عنوان URL: صفحتك الرئيسية مفهرسة؟</strong> حط رابطها في الشريط فوق، وشوف حالتها.</p>
+<p><strong>تقرير فهرسة الصفحات: تحتاجه أصلاً؟</strong> لموقع عيادة أو مكتب، غالباً لا. قوقل يقول إذا موقعك «يحتوي على أقل من 500 صفحة، لن تحتاج إلى استخدام هذا التقرير على الأرجح»، ويكفيك تبحث في قوقل بكلمة site: وبعدها اسم موقعك. ويضيف: «لا تتوقّع أن تتم فهرسة جميع عناوين URL على موقعك الإلكتروني» (<a href="https://support.google.com/webmasters/answer/7440203?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>بعد كم يوم يبدأ تقرير الأداء يوريك كلمات بحث طلعت لها. تخيّل صاحب العيادة في القطيف يشوف فيه «عيادة اسنان القطيف»، فيبحثها من جواله وهو في سيارته قدام العيادة، وما يلقى نفسه. هذا وارد. قوقل يقول: «حتى إذا ظهر طلب بحث في قائمتك، قد لا يظهر موقعك الإلكتروني في النتائج إذا نفّذت طلب البحث نفسه»، لأن النتائج «محدّدة بالوقت والمكان والجهاز وسجلّ البحث الأخير للمستخدم».</p>
+<h2 id="s24">وش تقرير الذكاء الاصطناعي في Search Console؟</h2>
+<p>تقرير يوريك كم مرة طلع رابط موقعك داخل إجابات قوقل الذكية، «النبذات باستخدام الذكاء الاصطناعي» و«وضع AI»، وكم نقرة جات منها. قوقل يقول إنه «اعتبارًا من 31 أغسطس 2026» طرحه «لجميع المواقع الإلكترونية في جميع أنحاء العالم» (<a href="https://support.google.com/webmasters/answer/16984139?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>موقعك جديد؟ غالباً ما بتشوف التقرير أصلاً. قوقل يقول إن غيابه يحدث «عادةً عندما لا يحصد موقعك الإلكتروني عددًا كافيًا من مرّات الظهور» في هالميزات. والتقرير ما يقيس ChatGPT. فحصه اليدوي شرحناه في <a href="/blog/check-chatgpt-recommends-you/">كيف تعرف إن ChatGPT يرشّح نشاطك؟</a>.</p>
+<h2 id="s27">تبي الأرقام توصلك بدون ما تفتحه؟</h2>
+<p>تقدر تربط Search Console بنظام تقارير يرسل لك ملخص كل أسبوع على الإيميل أو الواتساب. والأسلم إن الربط يكون بحساب له إذن قراءة بس، يعني دور «مستخدم بحقوق محدّدة» من الجدول فوق، عشان ما تعطي كلمة سر حسابك لأحد.</p>
+<p>وأي حساب من هالنوع تقدر تشيله من «المستخدمون والأذونات» متى ما بغيت.</p>
+<h2 id="s30">كم مرة تفتح Search Console؟</h2>
+<p>مرة بالشهر تقريباً، أو بعد ما تغيّر شي في موقعك. قوقل يقول: «لست بحاجة إلى تسجيل الدخول إلى الأداة كل يوم»، ولو لقى مشكلة جديدة في موقعك «ستتلقّى رسالة إلكترونية من Search Console لتنبيهك بذلك». وينصح «بمراجعة حسابك مرة كل شهر تقريبًا» (<a href="https://developers.google.com/search/docs/monitor-debug/search-console-start?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p>
+<p>فتأكد إن التنبيهات توصل لإيميل تقراه أنت. وفي نفس الأسبوع أضف موقعك في Bing Webmaster Tools. فيه خيار يستورد الموقع من Search Console، وبه أضفنا موقعنا.</p></div><h2 id="r1">أسئلة شائعة</h2><div class="faq "><details><summary>كيف اربط موقعي بجوجل سيرش كونسول؟</summary><p>تضيف موقعك من صفحة Search Console، وتختار نوعه: «نطاق» يغطي كل نسخ الموقع ويحتاج سجل DNS عند مزوّد الدومين، أو «بادئة عنوان URL» وفيه طرق أسهل مثل ملف HTML أو علامة في الصفحة. بعدها تثبت الملكية، وترسل خريطة الموقع إذا عندك. وقوقل يقول: «من المفترَض أن يبدأ ظهور البيانات في موقعك الإلكتروني خلال بضعة أيام» (<a href="https://support.google.com/webmasters/answer/34592?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p></details><details><summary>أعطي المصمم صلاحية مالك في Search Console؟</summary><p>الأسلم لا. خلّ الملكية لك، وأضف المصمم «مستخدم بحقوق كاملة» وقت الشغل، وهذا يكفيه يطلب فهرسة الصفحات. والمالك هو اللي يقدر «إضافة وإزالة مستخدمين آخرين وضبط الإعدادات»، وقوقل يقول: «لا يمكنك منح أذونات للمستخدمين الآخرين إلا إذا كنت مالك الموقع الإلكتروني» (<a href="https://support.google.com/webmasters/answer/7687615?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p></details><details><summary>Search Console يقول الصفحة مفهرسة، ليش ما ألقاها في قوقل؟</summary><p>لأن الفهرسة تخلي الصفحة مؤهلة تطلع، وما تعني إنها بتطلع في كل بحث. قوقل يقول: «لا تشكّل فهرسة الصفحة ضمانةً لظهورها في نتائج البحث»، لأن النتائج تتغير حسب سجل بحث كل شخص وموقعه ومتغيرات ثانية. وإذا الصفحة مفهرسة، يقول: «يمكنك الافتراض بأنّه مفهرس ومؤهّل للظهور في نتائج البحث» (<a href="https://support.google.com/webmasters/answer/7440203?hl=ar" target="_blank" rel="noopener">قوقل</a>).</p></details><details><summary>هل Search Console يوريني ظهوري في ChatGPT؟</summary><p>لا. تقرير الذكاء الاصطناعي فيه يغطي «النبذات باستخدام الذكاء الاصطناعي» و«وضع AI» في بحث قوقل بس، وقوقل يقول إنه ما يتضمن «بيانات من تطبيق Gemini أو منتجات Google الأخرى غير "بحث Google"» (<a href="https://support.google.com/webmasters/answer/16984139?hl=ar" target="_blank" rel="noopener">قوقل</a>). وظهورك في ChatGPT تفحصه بنفسك بأسئلة عميلك.</p></details></div><div class="prose art"><p><strong>ربطت Search Console وما تدري من وين تبدأ؟</strong> اطلب فحصاً مجانياً: نسأل خرائط قوقل والذكاء الاصطناعي ثلاثة أسئلة يسألها عملاؤك في مدينتك، ونرسل لك النتيجة على الواتساب مع ثلاث إصلاحات تسويها بنفسك. <a href="/free-check/">اطلب الفحص المجاني</a></p>
+<p><strong>المصادر:</strong> <a href="https://support.google.com/webmasters/answer/34592?hl=ar" target="_blank" rel="noopener">قوقل: إضافة موقع إلكتروني إلى Search Console</a>، <a href="https://support.google.com/webmasters/answer/9008080?hl=ar" target="_blank" rel="noopener">قوقل: إثبات ملكية موقع الويب</a>، <a href="https://support.google.com/webmasters/answer/7687615?hl=ar" target="_blank" rel="noopener">قوقل: إدارة المالكين والمستخدمين والأذونات</a>، <a href="https://developers.google.com/search/docs/monitor-debug/search-console-start?hl=ar" target="_blank" rel="noopener">قوقل: بدء استخدام Search Console</a>، <a href="https://support.google.com/webmasters/answer/7451001?hl=ar" target="_blank" rel="noopener">قوقل: تقرير Sitemaps</a>، <a href="https://support.google.com/webmasters/answer/7440203?hl=ar" target="_blank" rel="noopener">قوقل: تقرير فهرسة الصفحات</a>، <a href="https://support.google.com/webmasters/answer/7576553?hl=ar" target="_blank" rel="noopener">قوقل: تقرير الأداء</a>، و<a href="https://support.google.com/webmasters/answer/16984139?hl=ar" target="_blank" rel="noopener">قوقل: تقرير الأداء في ميزات الذكاء الاصطناعي التوليدي</a></p></div><nav class="more" aria-label="مقالات أخرى"><h2 class="more-h">اقرأ أيضاً</h2><ul><li><a href="/blog/clinic-whatsapp-booking/">حجز مواعيد العيادة على الواتساب بدون لخبطة</a></li><li><a href="/blog/contracting-quotation/">عرض سعر مقاولات يفهمه العميل من جواله</a></li><li><a href="/blog/domain-sa-or-com/">دومين .sa ولا .com لنشاطك؟</a></li><li><a href="/blog/llms-txt/">هل موقعك يحتاج ملف llms.txt؟</a></li><li><a href="/blog/online-legal-consultation/">استشارة قانونية أونلاين من موقع مكتبك</a></li><li><a href="/blog/rent-reminder-whatsapp/">رسالة تذكير بسداد الإيجار على الواتساب</a></li><li><a href="/blog/check-chatgpt-recommends-you/">كيف تعرف إن ChatGPT يرشّح نشاطك؟</a></li><li><a href="/blog/company-profile-pdf-or-website/">يكفي بروفايل PDF لشركة المقاولات؟</a></li><li><a href="/blog/dental-clinic-marketing/">تسويق عيادة الأسنان بدون ما تخالف وزارة الصحة</a></li><li><a href="/blog/freelancer-or-web-design-agency/">مصمم مستقل ولا وكالة لموقعك؟</a></li><li><a href="/blog/law-firm-google-maps/">كل محامي في مكتبك يحتاج ملف في قوقل ماب؟</a></li><li><a href="/blog/real-estate-listing-page/">نموذج إعلان عقاري جاهز لموقعك</a></li><li><a href="/blog/real-estate-website/">هل يكفي موقع عقاري مجاني لمكتبك؟</a></li><li><a href="/blog/website-privacy-policy-saudi/">سياسة الخصوصية لموقعك في السعودية، بند بند</a></li><li><a href="/blog/where-chatgpt-gets-clinic-names/">من وين يجيب ChatGPT أسماء العيادات؟</a></li><li><a href="/blog/bilingual-website-arabic-english/">تصميم موقع لغتين عربي وإنجليزي: رابط لكل لغة أو صفحة وحدة؟</a></li><li><a href="/blog/customer-follow-up-sheet/">جدول متابعة العملاء لمكتب العقار: من الواتساب إلى شيت واحد</a></li><li><a href="/blog/get-website-on-google/">كيف أخلي موقعي يطلع في بحث قوقل؟ ثلاثة أسئلة تحدد المشكلة</a></li><li><a href="/blog/google-review-request-message/">رسالة طلب تقييم من العملاء: نماذج جاهزة وقواعد قوقل ماب</a></li><li><a href="/blog/medical-center-website/">تصميم موقع لمركز طبي: كيف ترتب الأقسام وصفحات الأطباء؟</a></li><li><a href="/blog/ai-employee-whatsapp/">موظف ذكاء اصطناعي يرد على عملائك: وش يقدر ووش ما يقدر؟</a></li><li><a href="/blog/contracting-company-website/">تصميم موقع شركة مقاولات في السعودية: وش يطمّن العميل؟</a></li><li><a href="/blog/template-vs-custom-website/">موقع بقالب جاهز أو تصميم خاص؟ متى تحتاج كل واحد</a></li><li><a href="/blog/service-page-google-chatgpt/">كيف تكتب صفحة خدمة يفهمها قوقل وChatGPT؟ مثال قبل وبعد</a></li><li><a href="/blog/clinic-appointment-reminder/">رسالة تذكير بموعد العيادة على الواتساب: نماذج جاهزة</a></li><li><a href="/blog/law-firm-automation/">الرد الآلي لمكتب المحاماة: وش يصير تلقائياً ووش يبقى للمحامي؟</a></li><li><a href="/blog/engineering-consultancy-website/">تصميم موقع شركة استشارات هندسية: كيف تعرض مشاريعك صح؟</a></li><li><a href="/blog/real-estate-office-google-maps/">ليش مكتبك العقاري ما يطلع في خرائط قوقل؟ الأسباب وكيف تصلحها</a></li><li><a href="/blog/dental-clinic-website/">تصميم موقع لعيادة أسنان: وش يحتاج عشان يجيب حجوزات؟</a></li><li><a href="/blog/whatsapp-auto-reply-clinics/">الرد الآلي على الواتساب للعيادات: وش يرد عليه، ومتى يحوّل المريض للاستقبال؟</a></li><li><a href="/blog/law-firm-website/">تصميم موقع لمكتب محاماة: وش لازم يكون فيه؟ ووش ما يصلح ينكتب؟</a></li><li><a href="/blog/what-is-geo/">وش هو GEO؟ شرح بسيط لنشاطك في السعودية</a></li><li><a href="/blog/appear-in-chatgpt/">كيف يظهر متجرك أو نشاطك في ChatGPT؟ خطوات بسيطة</a></li><li><a href="/blog/seo-vs-geo/">الفرق بين SEO وGEO: هل يحتاج نشاطك الاثنين؟</a></li><li><a href="/blog/why-competitor-appears-in-chatgpt/">ليش منافسي يظهر في ChatGPT وأنا لا؟ الأسباب وحلولها</a></li><li><a href="/blog/seo-geo-cost-saudi/">كم تكلف خدمة السيو وGEO في السعودية؟ أسعار 2026</a></li></ul></nav></div><aside class="c4 rd-aside" aria-label="روابط مساعدة"><div class="rd-stick"><nav class="rd-toc" aria-label="في هذه الصفحة"><p class="rd-h">في هذه الصفحة</p><ol><li><a href="#s1">ليش أرقام Search Console صفر أول أسبوع؟</a></li><li><a href="#s5">أي نوع موقع تضيف في Search Console؟</a></li><li><a href="#s9">مين لازم يكون مالك الحساب؟</a></li><li><a href="#s15">كيف تربط موقعك بـ Search Console خطوة خطوة؟</a></li><li><a href="#s18">وش تفتح في Search Console أول أسبوع؟</a></li><li><a href="#s24">وش تقرير الذكاء الاصطناعي في Search Console؟</a></li><li><a href="#s27">تبي الأرقام توصلك بدون ما تفتحه؟</a></li><li><a href="#s30">كم مرة تفتح Search Console؟</a></li><li><a href="#r1">أسئلة شائعة</a></li></ol></nav><div class="rd-cta"><p class="rd-h">الفحص المجاني</p><p>نسأل أسئلة عملائك، ونرسل لك النتيجة على الواتساب، ولا نتصل بك.</p><a class="btn btn-or btn-arw btn-sm" href="/free-check/#request">اطلب فحصك المجاني <span class="arw" aria-hidden="true">←</span></a></div></div></aside></div></div></article><section class="final"><div class="wrap fin"><h2>كن حاضراً حين يُسأل عنك</h2><p class="lead">فحص مجاني تصلك نتيجته على الواتساب، حتى بلا موقع.</p><div class="ctas"><a class="btn btn-dk btn-arw" href="/free-check/#request">اطلب فحصك المجاني <span class="arw" aria-hidden="true">←</span></a></div></div></section></main><footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div class="f-brand"><img src="/img/logo-on-dark.svg" alt="هيِّد" width="120" height="40"><p>هيِّد استوديو سعودي لتصميم المواقع وأتمتة الأعمال، ومع موقعك ميزة الظهور في جوجل والذكاء الاصطناعي.</p><a class="btn btn-or btn-arw btn-sm" href="/free-check/#request">اطلب فحصك المجاني <span class="arw" aria-hidden="true">←</span></a></div>
+<nav aria-label="الخدمات"><h2>الخدمات</h2><ul><li><a href="/websites/">تصميم المواقع</a></li><li><a href="/automation/">الأتمتة</a></li><li><a href="/geo/">ميزة الظهور في جوجل</a></li><li><a href="/free-check/">الفحص المجاني</a></li></ul></nav>
+<nav aria-label="القطاعات"><h2>القطاعات</h2><ul><li><a href="/clinics/">العيادات</a></li><li><a href="/law/">المحاماة</a></li><li><a href="/real-estate/">العقار</a></li><li><a href="/engineering/">الاستشارات الهندسية</a></li></ul></nav>
+<nav aria-label="هيِّد"><h2>هيِّد</h2><ul><li><a href="/about/">من نحن</a></li><li><a href="/work/">أعمالنا</a></li><li><a href="/geo/#what">ما هو GEO</a></li><li><a href="/seo/">تحسين محركات البحث SEO</a></li><li><a href="/blog/">المقالات</a></li><li><a href="/privacy/">سياسة الخصوصية</a></li><li><a href="https://wa.me/966591734948">واتساب:&nbsp;<span dir="ltr">+966 59 173 4948</span></a></li></ul></nav>
+</div>
+<div class="copy"><span>© 2026 هيِّد · المملكة العربية السعودية</span><span>هيِّد وخلّك حاضر</span><span lang="en" dir="ltr" class="en">Make a move. Be seen.</span></div>
+</div></footer>
+<div class="mcta hide" id="mcta"><a class="btn btn-or btn-arw" href="/free-check/#request">اطلب فحصك المجاني <span class="arw" aria-hidden="true">←</span></a></div>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>
